@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehedi Hasan 3D | 3D Product Visuals That Sell</title>
+<meta name="description" content="3D product images and videos for online brands. Stand out in the scroll, build trust, and turn views into sales.">
+<meta name="theme-color" content="#0a0a0f">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --bg-2:#101018;
+    --card:#14141e;
+    --line:rgba(255,255,255,.08);
+    --text:#f4f2fa;
+    --muted:#a29fb5;
+    --purple:#8b5cf6;
+    --purple-2:#a78bfa;
+    --purple-glow:rgba(139,92,246,.35);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img,video{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  section{padding:clamp(70px,10vw,130px) 0;position:relative}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,10,15,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:700;letter-spacing:.2px;font-size:1.05rem}
+  .logo span{color:var(--purple-2)}
+  nav .links{display:flex;gap:28px;align-items:center}
+  nav .links a.link{color:var(--muted);font-size:.95rem;transition:color .2s}
+  nav .links a.link:hover{color:var(--text)}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 28px;border-radius:999px;font-weight:600;font-size:1rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--purple),#6d3be0);color:#fff;
+    box-shadow:0 10px 40px -10px var(--purple-glow);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -8px var(--purple-glow)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--purple-2);transform:translateY(-2px)}
+  .btn-sm{padding:10px 20px;font-size:.92rem}
+
+  /* Hero */
+  .hero{
+    min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:80px;
+    background:
+      radial-gradient(60% 50% at 75% 20%, rgba(139,92,246,.28), transparent 70%),
+      radial-gradient(40% 40% at 10% 90%, rgba(109,59,224,.18), transparent 70%),
+      var(--bg);
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
+  .hero-grid > div{max-width:820px}
+  .hero p.lead{margin-inline:auto}
+  .hero-actions{justify-content:center}
+  .eyebrow{
+    display:inline-block;padding:7px 16px;border-radius:999px;font-size:.85rem;
+    color:var(--purple-2);border:1px solid rgba(167,139,250,.3);background:rgba(139,92,246,.08);margin-bottom:24px;
+  }
+  h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(135deg,#c4b5fd,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin-top:22px;font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:560px}
+  .hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-visual{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 40px 100px -30px var(--purple-glow)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover}
+  .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,15,.5))}
+
+  /* Section heads */
+  .head{max-width:640px;margin-bottom:56px}
+  .head .tag{color:var(--purple-2);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;letter-spacing:-.025em;margin-top:12px;font-weight:800}
+  .head p{margin-top:16px;color:var(--muted);font-size:1.1rem}
+
+  /* Portfolio */
+  #work,#about{background:var(--bg-2)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);aspect-ratio:4/5;
+    transition:transform .35s, border-color .35s, box-shadow .35s;
+    padding:0;color:inherit;text-align:left;font:inherit;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.5);box-shadow:0 30px 70px -30px var(--purple-glow)}
+  .card:focus-visible{outline:2px solid var(--purple-2);outline-offset:4px}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover img{transform:scale(1.05)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,15,.85))}
+  .card .meta{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .card .meta span{font-weight:600;font-size:1.05rem}
+  .play{
+    width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:rgba(139,92,246,.9);box-shadow:0 0 0 8px rgba(139,92,246,.2);transition:transform .3s;
+  }
+  .card:hover .play{transform:scale(1.1)}
+  .play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(5,5,9,.92);backdrop-filter:blur(10px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .lightbox.open{display:flex}
+  .lightbox video{max-height:86vh;max-width:min(1100px,100%);border-radius:16px;background:#000;
+    box-shadow:0 40px 120px -20px var(--purple-glow)}
+  .close{
+    position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:1.5rem;cursor:pointer;line-height:1;
+  }
+  .close:hover{background:var(--purple)}
+
+  /* Before / After */
+  .compare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .compare{
+    position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);background:var(--card);
+    --pos:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;
+  }
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+  .compare .top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .compare .line{
+    position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;
+    background:#fff;box-shadow:0 0 20px var(--purple-glow);pointer-events:none;
+  }
+  .compare .knob{
+    position:absolute;top:50%;left:var(--pos);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+    background:var(--purple);border:3px solid #fff;display:grid;place-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 8px rgba(139,92,246,.25);
+  }
+  .compare .knob:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .compare .knob svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .compare .label{
+    position:absolute;bottom:16px;padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;
+    background:rgba(10,10,15,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);pointer-events:none;
+  }
+  .compare .label.l{left:16px}
+  .compare .label.r{right:16px;background:rgba(139,92,246,.85)}
+  .hint{margin-top:26px;text-align:center;color:var(--muted);font-size:.95rem}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+  .portrait{aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line);position:relative;
+    box-shadow:0 40px 100px -40px var(--purple-glow)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .about p{color:var(--muted);font-size:1.12rem;margin-top:20px;max-width:560px}
+  .points{margin-top:32px;display:grid;gap:14px;list-style:none}
+  .points li{display:flex;gap:14px;align-items:flex-start;font-size:1.05rem}
+  .points li::before{
+    content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;
+    background:var(--purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;
+  }
+
+  /* FAQ */
+  .faq{max-width:820px;display:grid;gap:14px}
+  .faq details{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    transition:border-color .3s, background .3s;
+  }
+  .faq details[open]{border-color:rgba(167,139,250,.4);background:linear-gradient(180deg,rgba(139,92,246,.08),var(--card))}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:22px 24px;font-weight:600;font-size:1.08rem;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:16px}
+  .faq summary::after{
+    content:"";flex:none;width:12px;height:12px;margin-right:4px;
+    border-right:2.5px solid var(--purple-2);border-bottom:2.5px solid var(--purple-2);
+    transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s;
+  }
+  .faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+  .faq details p{padding:0 24px 24px;color:var(--muted);font-size:1.05rem;max-width:680px}
+
+  /* CTA */
+  #contact{padding-top:40px}
+  .cta{
+    text-align:center;border-radius:32px;padding:clamp(50px,8vw,100px) 24px;border:1px solid rgba(167,139,250,.25);
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgba(139,92,246,.35), transparent 70%),
+      var(--card);
+  }
+  .cta h2{max-width:720px;margin-inline:auto}
+  .cta p{margin:18px auto 0;color:var(--muted);font-size:1.15rem;max-width:520px}
+  .cta-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta-actions svg{width:20px;height:20px;fill:currentColor}
+  .mail{margin-top:26px;color:var(--muted);font-size:.95rem}
+  .mail a{color:var(--purple-2)}
+
+  footer{padding:36px 0 50px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .card,.card img,.btn{transition:none}
+  }
+
+  /* Responsive */
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:44px}
+    .hero{min-height:auto;padding-top:110px}
+    .hero-visual{max-width:460px;margin-inline:auto;width:100%}
+    .portrait{max-width:380px;width:100%;margin-inline:auto}
+    .about h2,.about .tag{text-align:left}
+    nav .links a.link{display:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:700px){
+    .compare-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr;gap:18px}
+    .card .meta{left:18px;right:18px;bottom:16px}
+    .hero-actions .btn,.cta-actions .btn{width:100%}
+    .head{margin-bottom:38px}
+  }
+  @media (max-width:360px){
+    .wrap{width:min(1180px,100% - 28px)}
+    h1{font-size:2.1rem}
+    .btn{padding:13px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Mehedi Hasan <span>3D</span></a>
+    <nav>
+      <div class="links">
+        <a class="link" href="#work">Work</a>
+        <a class="link" href="#about">About</a>
+        <a class="btn btn-primary btn-sm" href="#contact">Let's talk</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <h1>Your product, <em>impossible to scroll past.</em></h1>
+        <p class="lead">I turn your products into 3D images and videos that win attention, build trust, and drive sales.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn btn-ghost" href="#contact">Start your project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="work">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="tag">The work</span>
+        <h2>Visuals that stop the scroll.</h2>
+        <p>Tap any product to watch it come to life.</p>
+      </div>
+
+      <div class="grid">
+        <!-- To add more: copy one block, change the image and the data-video path -->
+        <button class="card reveal" data-video="videos/video_3.mp4" aria-label="Play video: Product 1">
+          <img src="images/image_3.webp" alt="Product 1" loading="lazy">
+          <div class="meta"><span>Product 1</span><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </button>
+        <button class="card reveal" data-video="videos/video_2.mp4" aria-label="Play video: Product 2">
+          <img src="images/image_2.webp" alt="Product 2" loading="lazy">
+          <div class="meta"><span>Product 2</span><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </button>
+        <button class="card reveal" data-video="videos/video_1.mp4" aria-label="Play video: Product 3">
+          <img src="images/image_1.webp" alt="Product 3" loading="lazy">
+          <div class="meta"><span>Product 3</span><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </button>
+        <button class="card reveal" data-video="videos/video_5.mp4" aria-label="Play video: Product 4">
+          <img src="images/image_5.webp" alt="Product 4" loading="lazy">
+          <div class="meta"><span>Product 4</span><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="process">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="tag">The glow-up</span>
+        <h2>From rough draft to a visual that sells.</h2>
+        <p>Drag the line to see the change.</p>
+      </div>
+
+      <div class="compare-grid">
+        <!-- To add more: copy one block and change the two image paths -->
+        <div class="compare reveal" aria-label="Before and after comparison 1">
+          <img src="images/image_5.webp" alt="Final image of product 1" loading="lazy">
+          <img class="top" src="viewport/viewport_1.webp" alt="Rough view of product 1" loading="lazy">
+          <div class="line"></div>
+          <div class="knob" role="slider" tabindex="0" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+          </div>
+          <span class="label l">Rough view</span><span class="label r">Final image</span>
+        </div>
+        <div class="compare reveal" aria-label="Before and after comparison 2">
+          <img src="images/image_4.webp" alt="Final image of product 2" loading="lazy">
+          <img class="top" src="viewport/viewport_2.webp" alt="Rough view of product 2" loading="lazy">
+          <div class="line"></div>
+          <div class="knob" role="slider" tabindex="0" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+          </div>
+          <span class="label l">Rough view</span><span class="label r">Final image</span>
+        </div>
+      </div>
+      <p class="hint">Swipe or drag left and right.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="portrait reveal">
+        <img src="images/me.jpg" alt="Mehedi Hasan, 3D artist" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="tag" style="color:var(--purple-2);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Behind the pixels</span>
+        <h2>I'm Mehedi. I make products sell.</h2>
+        <p>I don't just make pretty pictures. I make visuals that grow your sales. Shoppers scroll fast, so your brand has one second to stand out. I make that second count.</p>
+        <ul class="points">
+          <li>Premium quality in every frame</li>
+          <li>Fast turnaround, no long waits</li>
+          <li>Ready for your store and social media</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="tag">Questions</span>
+        <h2>Got questions? Good.</h2>
+        <p>Here are quick answers to what people ask most.</p>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>What do I get from you?</summary>
+          <p>You get sharp images and videos of your products. They are ready for your online store, your ads, and social media.</p>
+        </details>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>Send me your product photos, sizes, and any brand colors or ideas you like. If you only have a sketch or a plain photo, that works too.</p>
+        </details>
+        <details>
+          <summary>Do I need to ship you my product?</summary>
+          <p>No. I build your product on the computer, so there is no photo shoot and no shipping back and forth.</p>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <p>It depends on how many images and videos you need. Tell me about your project and I'll give you a clear date before we start.</p>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <p>The price depends on your product and how much you need. Message me and I'll send you a clear quote.</p>
+        </details>
+        <details>
+          <summary>Can I ask for changes?</summary>
+          <p>Yes. We'll talk about changes before we start, so there are no surprises later.</p>
+        </details>
+        <details>
+          <summary>Can you make both images and videos?</summary>
+          <p>Yes. I make both. Videos show your product from every side, and images are great for your store pages and ads.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Ready to turn views into sales?</h2>
+        <p>Message me and tell me about your product. I'll show you how great it can look.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://wa.me/8801718307409" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.900 1.200 2.200 1.300.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.400z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/mehedihasan3d/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5a4.500 4.500 0 110 9 4.500 4.500 0 010-9zm0 2a2.500 2.500 0 100 5 2.500 2.500 0 000-5zM17.500 6a1 1 0 110 2 1 1 0 010-2z"/></svg>
+            Message on Instagram
+          </a>
+        </div>
+        <p class="mail">Or email me at <a href="mailto:mehedihasan01003@gmail.com">mehedihasan01003@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="year"></span> Mehedi Hasan 3D. All rights reserved.</div>
+</footer>
+
+<!-- Video lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product video">
+  <button class="close" id="close" aria-label="Close video">&times;</button>
+  <video id="player" controls playsinline preload="none"></video>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Video lightbox: videos load only when clicked
+  const box = document.getElementById('lightbox');
+  const player = document.getElementById('player');
+  let lastCard = null;
+
+  function openVideo(src, card){
+    lastCard = card;
+    player.src = src;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    player.play().catch(()=>{});
+  }
+  function closeVideo(){
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastCard) lastCard.focus();
+  }
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('click',()=>openVideo(c.dataset.video,c));
+  });
+  document.getElementById('close').addEventListener('click',closeVideo);
+  box.addEventListener('click',e=>{ if(e.target===box) closeVideo(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && box.classList.contains('open')) closeVideo(); });
+
+  // Before / after sliders
+  document.querySelectorAll('.compare').forEach(el=>{
+    const knob = el.querySelector('.knob');
+    let dragging = false;
+    const set = p=>{
+      p = Math.max(0, Math.min(100, p));
+      el.style.setProperty('--pos', p + '%');
+      knob.setAttribute('aria-valuenow', Math.round(p));
+    };
+    const fromEvent = e=>{
+      const r = el.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    };
+    el.addEventListener('pointerdown',e=>{ dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e); });
+    el.addEventListener('pointermove',e=>{ if(dragging) fromEvent(e); });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{ dragging = false; }));
+    knob.addEventListener('keydown',e=>{
+      const cur = parseFloat(knob.getAttribute('aria-valuenow'));
+      if(e.key==='ArrowLeft'){ set(cur-5); e.preventDefault(); }
+      if(e.key==='ArrowRight'){ set(cur+5); e.preventDefault(); }
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
